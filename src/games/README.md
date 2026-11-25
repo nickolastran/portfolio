@@ -18,6 +18,10 @@ node src/games/blocks/engine.test.mjs
 node src/games/minesweeper/engine.test.mjs
 node src/games/stack/engine.test.mjs
 node src/games/merge/engine.test.mjs
+node src/games/cards/deck.test.mjs
+node src/games/blackjack/engine.test.mjs
+node src/games/video-poker/engine.test.mjs
+node src/games/hi-lo/engine.test.mjs
 ```
 
 Adding a game: make the folder, add `src/app/games/<game>/page.tsx`, and add a card in `src/app/games/page.tsx`.
@@ -56,3 +60,26 @@ Blocks' shapes fall into an 8x16 well; full rows clear. Same colors and scoring 
 ## Merge
 
 Slide every tile one way on a 4x4 board; two equal tiles that meet become one worth double, and a new 2 (sometimes a 4) appears. Each tile merges once per move. Score is the sum of every merged tile; no end goal, just your best. Arrows or WASD, or swipe. Tiles keep their ids so they slide; `merge.css` holds the grow and pop.
+
+## Cards
+
+What Blackjack, Video Poker and Hi-Lo share, in `cards/`. Play money only: one balance across all three, starting at 1,000, with a fresh 1,000 on the house when you can't cover the smallest bet. Shuffles are fair, so unlike the other games a round can be unwinnable. Every round is saved with its chips on each move, so a refresh resumes it and can't undo a bet.
+
+| File | What it is |
+|---|---|
+| `deck.mjs` | Cards as numbers 0-51, names, shuffle |
+| `chips.ts` | The balance, the bet, and `useRound`, which saves a round and settles it. An engine's round has a `bet`, a `phase` ending in `"over"`, and `net`: what it has done to your chips so far |
+| `celebrate.ts` | The win: a burst of suits, and chips that fly to the balance. Scales with bets won; ten or more rains |
+| `table.tsx`, `card.tsx`, `cards.css` | Header, buttons, bet chips, result, card faces and their animations |
+
+## Blackjack
+
+A fresh deck each round. The dealer stands on every 17 and naturals pay 3:2. Double on any two cards, including after a split; split any two cards worth the same, once, and split aces get one card each. H hits, S stands, D doubles, P splits, Enter deals.
+
+## Video Poker
+
+Jacks or Better with the 9/6 pay table. Tap cards (or 1-5) to hold, then draw once. Enter draws and deals.
+
+## Hi-Lo
+
+Call the next card higher or lower; each right call grows the pot, a wrong one loses it, a tie keeps it, and you can cash out after the first. Prices are fair odds from the cards left, less 2%. Up and Down call, Enter cashes out and deals.

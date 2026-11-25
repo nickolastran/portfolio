@@ -1,14 +1,17 @@
-import { ArrowDownToLine, Blocks, Bomb, Combine, Grid3x3, Type } from "lucide-react";
+import { ArrowDownToLine, ArrowUpDown, Blocks, Bomb, Club, Combine, Grid3x3, Spade, Type } from "lucide-react";
 import Link from "next/link";
 
 import BentoCard from "../../components/bento-card";
 import { SECTION } from "../../components/section-header";
+import BlackjackBackdrop from "../../games/blackjack/backdrop";
 import BlocksBackdrop from "../../games/blocks/backdrop";
 import CrosswordBackdrop from "../../games/crossword/backdrop";
+import HiLoBackdrop from "../../games/hi-lo/backdrop";
 import MergeBackdrop from "../../games/merge/backdrop";
 import StackBackdrop from "../../games/stack/backdrop";
 import MinesweeperBackdrop from "../../games/minesweeper/backdrop";
 import SudokuBackdrop from "../../games/sudoku/backdrop";
+import VideoPokerBackdrop from "../../games/video-poker/backdrop";
 
 export const metadata = { title: "Games - Nickolas Tran" };
 
@@ -19,6 +22,9 @@ const GAMES: { name: string; icon: typeof Type; className: string; href?: string
     { name: "Minesweeper", icon: Bomb, className: "", href: "/games/minesweeper", art: <MinesweeperBackdrop /> },
     { name: "Stack", icon: ArrowDownToLine, className: "", href: "/games/stack", art: <StackBackdrop /> },
     { name: "Merge", icon: Combine, className: "", href: "/games/merge", art: <MergeBackdrop /> },
+    { name: "Blackjack", icon: Spade, className: "", href: "/games/blackjack", art: <BlackjackBackdrop /> },
+    { name: "Video Poker", icon: Club, className: "", href: "/games/video-poker", art: <VideoPokerBackdrop /> },
+    { name: "Hi-Lo", icon: ArrowUpDown, className: "", href: "/games/hi-lo", art: <HiLoBackdrop /> },
 ];
 
 export default function Games() {
