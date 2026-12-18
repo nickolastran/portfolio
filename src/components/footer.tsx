@@ -1,3 +1,7 @@
+"use client";
+
+import { ArrowUp } from "lucide-react";
+
 import { PORTFOLIO } from "../constants/portfolio";
 
 const LINKS = PORTFOLIO.socials.filter((s) =>
@@ -20,6 +24,19 @@ export default function Footer() {
                         {link.label}
                     </a>
                 ))}
+                <button
+                    type="button"
+                    onClick={() =>
+                        window.scrollTo({
+                            top: 0,
+                            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                        })
+                    }
+                    className="inline-flex items-center gap-1.5 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer"
+                >
+                    Back to top
+                    <ArrowUp size={14} />
+                </button>
             </div>
         </footer>
     );
