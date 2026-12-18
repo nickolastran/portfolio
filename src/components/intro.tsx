@@ -18,13 +18,12 @@ type Step = {
 const INTRO = {
     user: "nick",
     host: "portfolio",
-    path: "~", // the tab title follows the path: "nick@portfolio: ~"
+    path: "~/portfolio", // the tab title follows the path: "nick@portfolio: ~/portfolio"
     oncePerSession: false, // true: show only on a tab's first visit
     typing: { min: 40, max: 95, space: 50, think: 420, enter: 260 },
     reveal: { duration: 1100, skip: 700 },
     script: [
         { cmd: "who_am_i", out: ["nick — developer & designer"] },
-        { cmd: "cd ~/portfolio", cd: "~/portfolio" },
         { cmd: "npm run build", out: ["> compiling components…"], progress: 1100, ok: "build complete in 1.42s" },
         { cmd: "open ./portfolio", reveal: true },
     ] as Step[],
