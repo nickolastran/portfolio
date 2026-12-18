@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "../components/navbar";
 import Intro from "../components/intro";
 import { Manrope } from "next/font/google";
 
@@ -27,7 +26,6 @@ export default function RootLayout({
     <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body className={manrope.className}>
         <Intro>
-          <Navbar />
           {children}
         </Intro>
       </body>

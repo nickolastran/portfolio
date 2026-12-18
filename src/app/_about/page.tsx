@@ -120,7 +120,7 @@ export default function About() {
             <div className="pointer-events-none absolute inset-x-0 top-0 z-20 hidden h-screen md:block">
                 <Lanyard />
             </div>
-            <section className={cn(SECTION, "max-w-7xl", inter.className)}>
+            <section className={cn(SECTION, "max-w-7xl py-16 md:py-20", inter.className)}>
                 <h1 className="text-2xl font-bold text-neutral-900 dark:text-white">
                     About Me
                 </h1>
