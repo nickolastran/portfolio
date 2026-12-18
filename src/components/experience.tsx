@@ -8,28 +8,20 @@ import SectionHeader, { SECTION } from "./section-header";
 const AIEA_LAB =
     "Artificial Intelligence Explainability Accountability (AIEA) Lab";
 
-const experiences = [
+const experiences: { id: number; title: React.ReactNode; company: string; period: string; achievements: string[] }[] = [
     {
         id: 1,
-        title: (<>Undergraduate Researcher @ <i>University of California, Santa Cruz</i></>),
-        company: AIEA_LAB,
-        period: "Jan. 2026 - Jun. 2026",
-        achievements: [
-            "Engineered an Explainable AI (xAI) autograder system to evaluate student source code, replacing binary output testing with structured feedback that identified **100%** of core logic and syntax misconceptions in student submissions.",
-            "Developed automated semantic analysis pipelines that reduced grading turn-around time for instructors by **35%**, optimizing curriculum evaluation through automated aggregation of performance trends in undergraduate courses.",
-            "Integrated formative feedback mechanisms based on educational research frameworks, improving student learning efficiency and boosting subsequent assignment scores by an average of **15%** due to clearer outcomes.",
-        ],
+        title: (<>AI Engineer @ <i>Cytokinetics</i></>),
+        company: "Discovery Technologies",
+        period: "Dec. 2026 - Present",
+        achievements: [],
     },
     {
         id: 2,
         title: (<>Undergraduate Researcher @ <i>University of California, Santa Cruz</i></>),
         company: AIEA_LAB,
-        period: "Mar. 2025 - Dec. 2025",
-        achievements: [
-            "Boosted autonomous vehicle (AV) simulation efficiency by **35%** by architecting scalable testing environments using Docker containers and Kubernetes orchestration for parallelized adversarial sensor attack simulations.",
-            "Improved adversarial sensor attack detection accuracy by **20%** by leveraging CARLA simulator integrated with a Kubernetes-based distributed testing pipeline.",
-            "Engineered a high-availability, fault-tolerant testing framework for AV simulations, utilizing container orchestration to increase system uptime by **25%** and ensure rigorous, reproducible performance evaluation during stress testing.",
-        ],
+        period: "Mar. 2025 - Jun. 2026",
+        achievements: [],
     },
 ];
 
@@ -110,11 +102,7 @@ export default function Experience() {
                                         {exp.title}
                                     </h3>
                                     <p
-                                        className={`text-sm font-medium ${
-                                            present
-                                                ? "text-blue-600 dark:text-blue-400"
-                                                : "text-neutral-500 dark:text-neutral-400"
-                                        }`}
+                                        className="text-sm font-medium text-neutral-500 dark:text-neutral-400"
                                     >
                                         {exp.period}
                                     </p>
@@ -122,23 +110,14 @@ export default function Experience() {
 
                                 <div className="flex flex-wrap items-center gap-3 mt-1">
                                     <span
-                                        className={`text-base font-semibold ${
-                                            present
-                                                ? "text-blue-600 dark:text-blue-400"
-                                                : "text-neutral-600 dark:text-neutral-400"
-                                        }`}
+                                        className="text-base font-semibold text-neutral-600 dark:text-neutral-400"
                                     >
                                         {exp.company}
                                     </span>
-                                    {present && (
-                                        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 uppercase ring-1 ring-blue-500/20">
-                                            Current
-                                        </span>
-                                    )}
                                 </div>
                             </motion.div>
 
-                            <motion.div
+                            {exp.achievements.length > 0 && <motion.div
                                 initial={{ opacity: 0, y: 10 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: "-50px" }}
@@ -167,7 +146,7 @@ export default function Experience() {
                                         </span>
                                     </motion.div>
                                 ))}
-                            </motion.div>
+                            </motion.div>}
                         </div>
                     );
                 })}
