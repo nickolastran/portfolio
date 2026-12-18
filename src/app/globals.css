@@ -34,6 +34,242 @@ body {
     color: var(--color-white);
 }
 
+/* Terminal intro (components/intro.tsx). The site sits fixed on top of the
+   terminal, clipped to nothing, until the circle reveal opens it. */
+html:has(.term-loader) {
+    overflow: hidden;
+}
+
+.term-site {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: var(--color-neutral-950);
+    clip-path: circle(0px at 50% 50%);
+}
+
+.term-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    background: radial-gradient(ellipse at 50% 40%, #11161d 0%, #06080b 55%, #030405 100%);
+    letter-spacing: normal;
+}
+
+.term-window {
+    width: 100%;
+    max-width: 720px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    background: #0d1117;
+    color: #c9d1d9;
+    font-size: 14px;
+    line-height: 1.65;
+    box-shadow:
+        0 30px 80px -12px rgb(0 0 0 / 0.75),
+        0 12px 24px -8px rgb(0 0 0 / 0.5);
+    animation: term-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Windows Terminal-style title bar: one tab on the left, controls right. */
+.term-bar {
+    display: flex;
+    align-items: flex-end;
+    height: 40px;
+    padding-left: 8px;
+    background: #161b22;
+    color: #8b949e;
+    user-select: none;
+}
+
+.term-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    width: 280px;
+    height: 32px;
+    padding: 0 10px 0 12px;
+    border-radius: 8px 8px 0 0;
+    background: #0d1117;
+    color: #c9d1d9;
+    font-size: 12px;
+}
+
+.term-tab-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    height: 14px;
+    border: 1px solid #6e7681;
+    border-radius: 3px;
+    font-size: 7px;
+    font-weight: 700;
+    line-height: 1;
+    color: #c9d1d9;
+}
+
+.term-tab-title {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.term-tab svg {
+    flex: none;
+    color: #8b949e;
+}
+
+.term-new {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 32px;
+    font-size: 16px;
+}
+
+.term-controls {
+    display: flex;
+    align-self: stretch;
+    margin-left: auto;
+}
+
+.term-controls svg {
+    box-sizing: content-box;
+    padding: 0 18px;
+    height: 100%;
+}
+
+.term-body {
+    min-height: 260px;
+    padding: 16px 18px 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.term-user,
+.term-ok {
+    color: #3fb950;
+}
+
+.term-path {
+    color: #58a6ff;
+}
+
+.term-dim {
+    color: #6e7681;
+}
+
+.term-accent {
+    color: #d2a8ff;
+}
+
+/* Solid while typing, blinking while idle. */
+.term-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.2em;
+    vertical-align: text-bottom;
+    background: #c9d1d9;
+    animation: term-blink 1.06s step-end infinite;
+}
+
+.term-cursor[data-typing="true"] {
+    animation: none;
+}
+
+.term-skip {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 110;
+    padding: 6px 10px;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    background: rgb(22 27 34 / 0.8);
+    color: #8b949e;
+    font-size: 12px;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+
+.term-skip:hover,
+.term-skip:focus-visible {
+    color: #c9d1d9;
+    border-color: #6e7681;
+}
+
+@keyframes term-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+}
+
+@keyframes term-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .term-window {
+        font-size: 12.5px;
+    }
+
+    .term-menu {
+        display: none;
+    }
+
+    .term-controls svg {
+        padding: 0 12px;
+    }
+
+    .term-body {
+        min-height: 220px;
+        padding: 12px 14px 16px;
+    }
+}
+
+/* No intro for reduced motion or a session that has seen it: the site shows
+   at first paint, before JS removes the terminal. */
+@media (prefers-reduced-motion: reduce) {
+    .term-loader,
+    .term-skip {
+        display: none;
+    }
+
+    .term-site {
+        position: static;
+        clip-path: none;
+    }
+
+    html:has(.term-loader) {
+        overflow: visible;
+    }
+}
+
+html[data-intro="seen"] .term-loader,
+html[data-intro="seen"] .term-skip {
+    display: none;
+}
+
+html[data-intro="seen"] .term-site {
+    position: static;
+    clip-path: none;
+}
+
+html[data-intro="seen"]:has(.term-loader) {
+    overflow: visible;
+}
+
 /* Every colour change eases, so flipping the theme fades instead of snapping.
    Must live in @layer base: unlayered rules outrank @layer utilities, so at
    top level this shorthand silently ate every `transition-*` utility. */

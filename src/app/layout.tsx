@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "../components/navbar";
+import Intro from "../components/intro";
 import { Manrope } from "next/font/google";
 
 const manrope = Manrope({
@@ -22,10 +23,13 @@ export default function RootLayout({
 }>) {
   return (
     /* Dark only — the `dark` class stays put, so every dark: utility applies. */
-    <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+    /* suppressHydrationWarning: the intro's once-per-session script may tag <html> before React loads. */
+    <html lang="en" className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <body className={manrope.className}>
-        <Navbar />
-        {children}
+        <Intro>
+          <Navbar />
+          {children}
+        </Intro>
       </body>
     </html>
   );
