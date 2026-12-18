@@ -23,6 +23,17 @@ body {
     letter-spacing: -0.04em;
 }
 
+/* Selected text uses the site's blue accent. */
+::selection {
+    background: color-mix(in oklab, var(--color-blue-500) 25%, transparent);
+    color: var(--color-neutral-900);
+}
+
+.dark ::selection {
+    background: color-mix(in oklab, var(--color-blue-500) 35%, transparent);
+    color: var(--color-white);
+}
+
 /* Every colour change eases, so flipping the theme fades instead of snapping.
    Must live in @layer base: unlayered rules outrank @layer utilities, so at
    top level this shorthand silently ate every `transition-*` utility. */
