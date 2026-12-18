@@ -366,10 +366,7 @@ export default function Projects() {
     return (
         <section id="projects" className={SECTION}>
             <SectionHeader
-                icon="/file-management.png"
-                iconClassName="text-blue-500"
                 title="Featured Projects"
-                subtitle="A few of the things I've built."
             />
 
             <div className="relative">

@@ -94,10 +94,7 @@ export default function GitHubContributions() {
     return (
       <section id="contributions" className={SECTION}>
         <SectionHeader
-          icon="/github.png"
-          iconClassName="text-emerald-500"
           title="GitHub Activity"
-          subtitle="My contribution graph over the past year."
         />
         <div className="flex justify-center items-center h-32">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-neutral-900 dark:border-white"></div>
@@ -109,10 +106,7 @@ export default function GitHubContributions() {
   return (
     <section id="contributions" className={SECTION}>
       <SectionHeader
-        icon="/github.png"
-        iconClassName="text-emerald-500"
         title="GitHub Activity"
-        subtitle="My contribution graph over the past year."
       />
       <div>
         <BlurFade delay={0.2}>

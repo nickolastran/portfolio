@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 
 import SectionHeader, { SECTION } from "./section-header";
@@ -8,12 +9,13 @@ import SectionHeader, { SECTION } from "./section-header";
 const AIEA_LAB =
     "Artificial Intelligence Explainability Accountability (AIEA) Lab";
 
-const experiences: { id: number; title: React.ReactNode; company: string; period: string; achievements: string[] }[] = [
+const experiences: { id: number; title: React.ReactNode; company: string; period: string; logo: string; achievements: string[] }[] = [
     {
         id: 1,
         title: (<>AI Engineer @ <i>Cytokinetics</i></>),
         company: "Discovery Technologies",
         period: "Dec. 2026 - Present",
+        logo: "/experience/cytokinetics.png",
         achievements: [],
     },
     {
@@ -21,6 +23,15 @@ const experiences: { id: number; title: React.ReactNode; company: string; period
         title: (<>Undergraduate Researcher @ <i>University of California, Santa Cruz</i></>),
         company: AIEA_LAB,
         period: "Mar. 2025 - Jun. 2026",
+        logo: "/experience/baskin-engineering.png",
+        achievements: [],
+    },
+    {
+        id: 3,
+        title: (<>Student @ <i>University of California, Santa Cruz</i></>),
+        company: "Computer Science Bachelor of Arts; Applied Mathematics Minor",
+        period: "Sep. 2022 - Jun. 2026",
+        logo: "/ucsclogo.png",
         achievements: [],
     },
 ];
@@ -54,10 +65,7 @@ export default function Experience() {
     return (
         <section id="experience" className={SECTION}>
             <SectionHeader
-                icon="/briefcase.png"
-                iconClassName="text-blue-500"
                 title="Experience"
-                subtitle="Where I've worked and what I built there."
             />
 
             <div className="relative border-l border-neutral-200 dark:border-white/10 ml-6 md:ml-12">
@@ -90,30 +98,40 @@ export default function Experience() {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true, margin: "-50px" }}
                                 transition={{ duration: 0.4, delay: 0.2 }}
+                                className="flex items-start gap-4"
                             >
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                    <h3
-                                        className={`text-xl font-bold ${
-                                            present
-                                                ? "text-neutral-900 dark:text-white"
-                                                : "text-neutral-700 dark:text-neutral-300"
-                                        }`}
-                                    >
-                                        {exp.title}
-                                    </h3>
-                                    <p
-                                        className="text-sm font-medium text-neutral-500 dark:text-neutral-400"
-                                    >
-                                        {exp.period}
-                                    </p>
-                                </div>
+                                {/* Decorative: the name is right beside it. Eager: they're ~1 KB. */}
+                                <Image src={exp.logo} alt="" width={48} height={48} loading="eager" className="w-12 h-12 shrink-0 object-contain" />
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <h3
+                                            className={`text-xl font-bold ${
+                                                present
+                                                    ? "text-neutral-900 dark:text-white"
+                                                    : "text-neutral-700 dark:text-neutral-300"
+                                            }`}
+                                        >
+                                            {exp.title}
+                                            {present && (
+                                                <span className="ml-3 inline-flex items-center align-middle px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase bg-neutral-100 dark:bg-white/5 text-neutral-500 dark:text-neutral-400 ring-1 ring-neutral-200 dark:ring-white/10">
+                                                    Present
+                                                </span>
+                                            )}
+                                        </h3>
+                                        <p
+                                            className="text-sm font-medium text-neutral-500 dark:text-neutral-400"
+                                        >
+                                            {exp.period}
+                                        </p>
+                                    </div>
 
-                                <div className="flex flex-wrap items-center gap-3 mt-1">
-                                    <span
-                                        className="text-base font-semibold text-neutral-600 dark:text-neutral-400"
-                                    >
-                                        {exp.company}
-                                    </span>
+                                    <div className="flex flex-wrap items-center gap-3 mt-1">
+                                        <span
+                                            className="text-base font-semibold text-neutral-600 dark:text-neutral-400"
+                                        >
+                                            {exp.company}
+                                        </span>
+                                    </div>
                                 </div>
                             </motion.div>
 
